@@ -9,7 +9,7 @@ Layihə universitetin bir böyük qeydiyyat cədvəlini 3NF-ə gətirilmiş rely
 | Ad, soyad | Tələbə ID |
 |---|---|
 | Mahammad Valizada | M2026200709 |
-| AD SOYAD (B) | ID |
+| Rahim Shikhgayibov | M2026200691 |
 
 ## Verilənlər bazası sistemi
 
