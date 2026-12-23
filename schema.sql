@@ -27,3 +27,26 @@ CREATE TABLE courses (
     FOREIGN KEY (dept_id)       REFERENCES departments(dept_id),
     FOREIGN KEY (instructor_id) REFERENCES instructors(instructor_id)
 );
+
+CREATE TABLE students (
+    student_id VARCHAR(10) PRIMARY KEY,
+    full_name  VARCHAR(100) NOT NULL,
+    email      VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE student_phones (
+    student_id VARCHAR(10) NOT NULL,
+    phone      VARCHAR(20) NOT NULL,
+    PRIMARY KEY (student_id, phone),
+    FOREIGN KEY (student_id) REFERENCES students(student_id)
+);
+
+CREATE TABLE enrollments (
+    student_id  VARCHAR(10) NOT NULL,
+    course_code VARCHAR(10) NOT NULL,
+    semester    VARCHAR(20) NOT NULL,
+    grade       INT CHECK (grade BETWEEN 0 AND 100),
+    PRIMARY KEY (student_id, course_code, semester),
+    FOREIGN KEY (student_id)  REFERENCES students(student_id),
+    FOREIGN KEY (course_code) REFERENCES courses(course_code)
+);
