@@ -2,16 +2,14 @@
 
 Verilənlər bazası fənni üzrə fərdi SQL layihəsi (Payız 2026).
 
-- **Ad, soyad:** TODO
-- **Tələbə ID:** TODO
-- **DBMS:** PostgreSQL (TODO: versiyanı yazın; MySQL 8 seçsəniz, buranı və aşağıdakı əmrləri dəyişin)
-
-## Fayllar
+- **Ad, soyad:** Mahammad Valizada 
+- **Tələbə ID:** M2026200709
+- **DBMS:** PostgreSQL 19.0
 
 | Fayl | Məzmun |
 |---|---|
-| `normalization.pdf` | Hissə 1: anomaliyalar, 1NF, 2NF, 3NF (hələ əlavə edilməyib) |
-| `er_diagram.png` | Hissə 2: ER diaqramı (hələ əlavə edilməyib) |
+| `normalization.pdf` | Hissə 1: anomaliyalar, 1NF, 2NF, 3NF |
+| `er_diagram.png` | Hissə 2: ER diaqramı |
 | `schema.sql` | Hissə 3: cədvəllərin yaradılması |
 | `data.sql` | Hissə 4: nümunə məlumatlar |
 | `queries.sql` | Hissə 5: Q1–Q12 sorğuları |
