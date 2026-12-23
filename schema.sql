@@ -1,10 +1,3 @@
-DROP TABLE IF EXISTS enrollments;
-DROP TABLE IF EXISTS student_phones;
-DROP TABLE IF EXISTS courses;
-DROP TABLE IF EXISTS students;
-DROP TABLE IF EXISTS instructors;
-DROP TABLE IF EXISTS departments;
-
 CREATE TABLE departments (
     dept_id   INT PRIMARY KEY,
     dept_name VARCHAR(100) NOT NULL UNIQUE,
