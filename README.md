@@ -1,31 +1,65 @@
 # Tələbələrin kurslara qeydiyyatı
 
-Verilənlər bazası fənni üzrə fərdi SQL layihəsi (Payız 2026).
+Verilənlər bazası fənni üzrə SQL layihəsi, Payız 2026.
 
-- **Ad, soyad:** Mahammad Valizada 
-- **Tələbə ID:** M2026200709
-- **DBMS:** PostgreSQL 19.0
+Layihə universitetin bir böyük qeydiyyat cədvəlini 3NF-ə gətirilmiş relyasiyalı verilənlər bazası ilə əvəz edir.
+
+## Müəlliflər
+
+| Ad, soyad | Tələbə ID |
+|---|---|
+| Mahammad Valizada | M2026200709 |
+| AD SOYAD (B) | ID |
+
+## Verilənlər bazası sistemi
+
+PostgreSQL 19.0
+
+## Fayllar
 
 | Fayl | Məzmun |
 |---|---|
-| `normalization.pdf` | Hissə 1: anomaliyalar, 1NF, 2NF, 3NF |
-| `er_diagram.png` | Hissə 2: ER diaqramı |
-| `schema.sql` | Hissə 3: cədvəllərin yaradılması |
-| `data.sql` | Hissə 4: nümunə məlumatlar |
-| `queries.sql` | Hissə 5: Q1–Q12 sorğuları |
+| `normalization.pdf` | Anomaliyalar, 1NF, 2NF və 3NF addımları |
+| `er_diagram.png` | ER diaqramı |
+| `schema.sql` | Cədvəllərin yaradılması |
+| `data.sql` | Nümunə məlumatlar |
+| `queries.sql` | Q1–Q12 sorğuları |
+
+## Cədvəllər
+
+| Cədvəl | Məzmun | Birincili açar |
+|---|---|---|
+| `departments` | Fakültələr və binaları | `dept_id` |
+| `instructors` | Müəllimlər | `instructor_id` |
+| `courses` | Kurslar | `course_code` |
+| `students` | Tələbələr | `student_id` |
+| `student_phones` | Tələbələrin telefonları | `student_id, phone` |
+| `enrollments` | Qeydiyyatlar və qiymətlər | `student_id, course_code, semester` |
 
 ## Necə işlətmək
 
-Faylları boş bazada bu ardıcıllıqla işlədin: `schema.sql` → `data.sql` → `queries.sql`.
+Faylları boş bazada bu ardıcıllıqla işlədin:
+
+**`schema.sql` → `data.sql` → `queries.sql`**
+
+### pgAdmin ilə
+
+1. `course_registration` adlı yeni baza yaradın.
+2. Bazanın üzərində sağ klik → **Query Tool**.
+3. `schema.sql`, sonra `data.sql` faylını açıb işlədin (F5).
+4. `queries.sql` faylını açın və hər sorğunu ayrıca seçib işlədin (F5).
+
+### Terminal ilə
 
 ```bash
-createdb -U postgres course_registration
-psql -U postgres -d course_registration -v ON_ERROR_STOP=1 -f schema.sql
-psql -U postgres -d course_registration -v ON_ERROR_STOP=1 -f data.sql
-psql -U postgres -d course_registration -v ON_ERROR_STOP=1 -f queries.sql
+createdb -U postgres -E UTF8 -T template0 course_registration
+psql -U postgres -d course_registration -f schema.sql
+psql -U postgres -d course_registration -f data.sql
+psql -U postgres -d course_registration -f queries.sql
 ```
 
-pgAdmin-də: bazanı yaradın, **Query Tool** açın və faylları eyni ardıcıllıqla işlədin.
+Windows-da Azərbaycan hərfləri düzgün oxunsun deyə əvvəlcə `set PGCLIENTENCODING=UTF8` əmrini işlədin (Command Prompt).
 
-`queries.sql` məlumatı dəyişir (Q11 UPDATE, Q12 DELETE). Yenidən işlətməzdən əvvəl `schema.sql` və `data.sql` fayllarını təkrar işlədin.
+## Qeyd
 
+Q11 (`UPDATE`) və Q12 (`DELETE`) məlumatı dəyişir. Sorğuları yenidən işlətmək üçün əvvəlcə `schema.sql` və `data.sql` fayllarını təkrar işlədin.
